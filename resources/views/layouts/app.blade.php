@@ -24,7 +24,7 @@
         <div class="container mx-auto px-4 py-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-4">
-                    <img src="{{ asset('assets/images/logo-bpkad.png') }}" alt="Logo BPKAD" class="h-14">
+                    <img src="{{ asset('assets/logo_haltim.png') }}" alt="Logo BPKAD" class="h-14">
                     <div>
                         <h1 class="text-lg font-bold text-gray-800">BPKAD</h1>
                         <p class="text-sm text-gray-600">Badan Pengelola Keuangan dan Aset Daerah</p>
@@ -34,7 +34,7 @@
                 <nav class="hidden md:flex items-center space-x-6">
                     <a href="#" class="text-gray-700 hover:text-green-600 font-medium">BERANDA</a>
                     <a href="#" class="text-gray-700 hover:text-green-600 font-medium">PROFIL</a>
-                    <a href="#" class="text-gray-700 hover:text-green-600 font-medium">BERITA</a>
+                    <a href="{{ route('berita.index') }}" class="text-gray-700 hover:text-green-600 font-medium">BERITA</a>
                     <a href="#" class="text-gray-700 hover:text-green-600 font-medium">GALERI</a>
                     <a href="#" class="text-gray-700 hover:text-green-600 font-medium">DOKUMEN</a>
                     <a href="#" class="text-gray-700 hover:text-green-600 font-medium">PPID</a>
@@ -57,7 +57,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div>
                     <div class="flex items-center space-x-3 mb-4">
-                        <img src="{{ asset('assets/images/logo-bpkad.png') }}" alt="Logo BPKAD" class="h-12">
+                        <img src="{{ asset('assets/logo_haltim.png') }}" alt="Logo BPKAD" class="h-12">
                         <div>
                             <h3 class="font-bold text-lg">BPKAD HALTIM</h3>
                             <p class="text-xs">Kabupaten Halmahera Timur</p>

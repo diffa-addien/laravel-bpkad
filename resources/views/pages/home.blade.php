@@ -14,16 +14,21 @@
 <section class="py-16">
     <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
         <div class="md:col-span-1 flex justify-center">
-            <img src="{{ asset('assets/images/kepala-badan.png') }}" alt="Kepala Badan" class="w-48 h-auto object-cover">
+            <img src="{{ asset('assets/kadis_bpkad.png') }}" alt="Kepala Badan" class="w-full h-auto object-cover">
         </div>
         <div class="md:col-span-2">
-            <h2 class="text-2xl font-bold text-gray-800 mb-2">SELAMAT DATANG DI WEBSITE</h2>
-            <h3 class="text-xl font-semibold text-gray-700 mb-4">BPKAD KABUPATEN HALMAHERA TIMUR</h3>
-            <p class="text-gray-600 leading-relaxed">
-                Assalamu'alaikum Warahmatullahi Wabarakatuh. Puji syukur kehadirat Allah SWT atas rahmat dan karunia-Nya, kami dapat menyajikan informasi melalui website resmi Badan Pengelola Keuangan dan Aset Daerah (BPKAD) Kabupaten Halmahera Timur. Website ini merupakan wujud komitmen kami dalam memberikan pelayanan informasi yang transparan, akuntabel, dan mudah diakses oleh seluruh masyarakat.
-                <br><br>
-                Melalui media ini, kami berharap dapat menjalin komunikasi yang efektif serta menyebarluaskan informasi mengenai program, kegiatan, dan pengelolaan keuangan daerah.
-            </p>
+            <div class="text-gray-600 leading-relaxed prose max-w-none">
+                {{-- Cek apakah data sambutan ada --}}
+                @if ($sambutan)
+                    {{-- Tampilkan konten sambutan dari database --}}
+                    {!! $sambutan->konten !!}
+                @else
+                    {{-- Teks default jika sambutan belum diisi --}}
+                    <p>
+                        Assalamu'alaikum Warahmatullahi Wabarakatuh. Puji syukur kehadirat Allah SWT atas rahmat dan karunia-Nya, kami dapat menyajikan informasi melalui website resmi Badan Pengelola Keuangan dan Aset Daerah (BPKAD) Kabupaten Halmahera Timur. Website ini merupakan wujud komitmen kami dalam memberikan pelayanan informasi yang transparan, akuntabel, dan mudah diakses oleh seluruh masyarakat.
+                    </p>
+                @endif
+            </div>
         </div>
     </div>
 </section>
@@ -49,7 +54,7 @@
                 </div>
             </div>
             <div>
-                <img src="{{ asset('assets/images/lambang-haltim.png') }}" alt="Lambang Halmahera Timur" class="w-40 h-auto mx-auto">
+                <img src="{{ asset('assets/logo_haltim.png') }}" alt="Lambang Halmahera Timur" class="w-[80%] h-auto mx-auto">
             </div>
             <div class="space-y-6 text-left">
                  <div class="flex items-start space-x-4">
@@ -71,38 +76,31 @@
     </div>
 </section>
 
-
 <section class="py-16">
     <div class="container mx-auto px-4">
         <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">BERITA TERBARU</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <img src="https://placehold.co/600x400/e2e8f0/334155?text=Berita+1" alt="Gambar Berita" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <p class="text-sm text-gray-500 mb-2"><i class="fas fa-calendar-alt mr-1"></i> 01 Oktober 2025</p>
-                    <h3 class="font-bold text-lg mb-2 hover:text-green-600"><a href="#">Sosialisasi Peraturan Pengelolaan Keuangan Daerah Terbaru</a></h3>
-                    <p class="text-gray-600 text-sm">BPKAD Halmahera Timur mengadakan sosialisasi mengenai peraturan terbaru dalam pengelolaan keuangan daerah...</p>
+            {{-- Lakukan perulangan untuk menampilkan 3 berita terbaru --}}
+            @forelse ($beritaTerbaru as $item)
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="{{ $item->getFirstMediaUrl('berita') ?: 'https://placehold.co/600x400/e2e8f0/334155?text=Gambar' }}" alt="Gambar Berita" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-2"><i class="fas fa-calendar-alt mr-1"></i> {{ $item->created_at->format('d F Y') }}</p>
+                        <h3 class="font-bold text-lg mb-2 hover:text-green-600"><a href="{{ route('berita.show', $item->slug) }}">{{ $item->judul }}</a></h3>
+                        <p class="text-gray-600 text-sm">
+                            {{-- Tampilkan potongan berita, hapus tag HTML --}}
+                            {!! \Illuminate\Support\Str::limit(strip_tags($item->isi_berita), 100) !!}
+                        </p>
+                    </div>
                 </div>
-            </div>
-            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <img src="https://placehold.co/600x400/e2e8f0/334155?text=Berita+2" alt="Gambar Berita" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <p class="text-sm text-gray-500 mb-2"><i class="fas fa-calendar-alt mr-1"></i> 28 September 2025</p>
-                    <h3 class="font-bold text-lg mb-2 hover:text-green-600"><a href="#">Optimalisasi Aset Daerah Melalui Program Sertifikasi Tanah</a></h3>
-                    <p class="text-gray-600 text-sm">Dalam rangka mengamankan aset daerah, BPKAD bekerja sama dengan BPN untuk melakukan sertifikasi...</p>
+            @empty
+                <div class="md:col-span-3 text-center py-8">
+                    <p class="text-gray-500">Belum ada berita yang dipublikasikan.</p>
                 </div>
-            </div>
-            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <img src="https://placehold.co/600x400/e2e8f0/334155?text=Berita+3" alt="Gambar Berita" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <p class="text-sm text-gray-500 mb-2"><i class="fas fa-calendar-alt mr-1"></i> 25 September 2025</p>
-                    <h3 class="font-bold text-lg mb-2 hover:text-green-600"><a href="#">Rapat Koordinasi Penyusunan Laporan Keuangan Pemerintah Daerah</a></h3>
-                    <p class="text-gray-600 text-sm">Seluruh OPD diundang dalam rapat koordinasi untuk persiapan penyusunan LKPD tahun anggaran...</p>
-                </div>
-            </div>
+            @endforelse
         </div>
         <div class="text-center mt-8">
-            <a href="#" class="bg-green-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-700 transition duration-300">LIHAT SEMUA BERITA</a>
+            <a href="{{ route('berita.index') }}" class="bg-green-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-700 transition duration-300">LIHAT SEMUA BERITA</a>
         </div>
     </div>
 </section>
