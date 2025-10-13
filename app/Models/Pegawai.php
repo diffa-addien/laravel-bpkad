@@ -17,5 +17,7 @@ class Pegawai extends Model implements HasMedia
         'nip',
         'nama',
         'jabatan',
+        'kelembagaan', // <-- Tambahkan ini
+        'deskripsi',   // <-- Tambahkan ini
     ];
 }

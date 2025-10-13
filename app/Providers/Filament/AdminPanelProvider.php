@@ -17,6 +17,9 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use App\Filament\Widgets\StatsOverview;
+use App\Filament\Widgets\VisitorChart;
+use Filament\Navigation\NavigationGroup;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -39,6 +42,18 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([
                 Widgets\AccountWidget::class,
                 Widgets\FilamentInfoWidget::class,
+                StatsOverview::class,
+                VisitorChart::class,
+            ])
+            ->navigationGroups([
+                NavigationGroup::make()
+                    ->label('Tampilan Depan'),
+                NavigationGroup::make()
+                    ->label('Galeri'),
+                NavigationGroup::make()
+                    ->label('Informasi Publik'),
+                NavigationGroup::make()
+                    ->label('Profil'),
             ])
             ->middleware([
                 EncryptCookies::class,
