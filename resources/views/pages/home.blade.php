@@ -84,21 +84,21 @@
                     <div class="flex items-center justify-end space-x-4">
                         <i class="fas fa-building-user text-4xl text-green-600"></i>
                         <div class="text-right">
-                            <h4 class="font-bold text-xl mb-2">SEKRETARIAT</h4>
+                            <a href="{{ route('profil.pegawai') }}"><h4 class="font-bold text-xl mb-2">SEKRETARIAT</h4></a>
                             <p class="text-gray-600">Pelaksanaan administrasi dan dukungan teknis untuk seluruh badan.</p>
                         </div>
                     </div>
                     <div class="flex items-center justify-end space-x-4">
                         <i class="fas fa-money-check-dollar text-4xl text-green-600"></i>
                         <div class="text-right">
-                            <h4 class="font-bold text-xl mb-2">BIDANG KEUANGAN</h4>
+                            <a href="{{ route('profil.pegawai') }}"><h4 class="font-bold text-xl mb-2">BIDANG KEUANGAN</h4></a>
                             <p class="text-gray-600">Bidang keuangan untuk perencanaan dan pelaporan.</p>
                         </div>
                     </div>
                     <div class="flex items-center justify-end space-x-4">
-                        <i class="fas fa-money-check-dollar text-4xl text-green-600"></i>
+                        <i class="fas fa-book text-4xl text-green-600"></i>
                         <div class="text-right">
-                            <h4 class="font-bold text-xl mb-2">BIDANG AKUNTANSI</h4>
+                            <a href="{{ route('profil.pegawai') }}"><h4 class="font-bold text-xl mb-2">BIDANG AKUNTANSI</h4></a>
                             <p class="text-gray-600">Bidang akuntansi untuk perencanaan dan pelaporan.</p>
                         </div>
                     </div>
@@ -113,14 +113,14 @@
                 <div class="space-y-8">
                     <div class="flex items-center space-x-4">
                         <div class="text-left">
-                            <h4 class="font-bold text-xl mb-2">BIDANG ASET</h4>
+                            <a href="{{ route('profil.pegawai') }}"><h4 class="font-bold text-xl mb-2">BIDANG ASET</h4></a>
                             <p class="text-gray-600">Penatausahaan, pemanfaatan, dan pengamanan aset milik daerah.</p>
                         </div>
                         <i class="fas fa-landmark text-4xl text-green-600"></i>
                     </div>
                     <div class="flex items-center space-x-4">
                         <div class="text-left">
-                            <h4 class="font-bold text-xl mb-2">BIDANG PENDAPATAN</h4>
+                            <a href="{{ route('profil.pegawai') }}"><h4 class="font-bold text-xl mb-2">BIDANG PENDAPATAN</h4></a>
                             <p class="text-gray-600">Optimalisasi dan pengelolaan sumber-sumber pendapatan asli daerah.</p>
                         </div>
                         <i class="fas fa-money-bill-wave text-4xl text-green-600"></i>
